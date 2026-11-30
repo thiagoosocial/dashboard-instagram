@@ -2,8 +2,8 @@ import numpy as np, subprocess, os, math, random
 from PIL import Image, ImageDraw, ImageFont, ImageOps, ImageFilter
 Image.MAX_IMAGE_PIXELS=None
 W,H,FPS=720,1280,30
-D=11.47
-S=0.9
+D=12.37
+S=-0.04
 os.chdir('/tmp/claude-0/w')
 # ---- photos (pre-downscaled) ----
 order=[1,16,11,6,13,15,3,9,14,4,12,8,7,10,5]
@@ -31,7 +31,7 @@ walk=fit(walk,150); fbr=fit(fbr,70)
 onsets=[6.34]
 t=6.34
 notes=[x-S for x in [6.34,6.49,6.65,6.82,6.98,7.14,7.30,7.45,7.62,7.78,7.94,8.09,8.25,8.42,8.58,8.74,8.89,9.06,9.22,9.38,9.54,9.69,9.86,10.02,10.18,10.33,10.50,10.66,10.82,10.98,11.13,11.30,11.46,11.62,11.77,11.94,12.10,12.26]]
-letters=[('H',1.06-S),('O',2.37-S),('M',2.72-S),('E',3.83-S)]
+letters=[('H',0.0),('O',1.10),('M',2.42),('E',3.87)]
 # shot list: (photo, cx, zoom, cy)
 seq=[]
 random.seed(4)
@@ -64,7 +64,9 @@ def frame(f):
     d=ImageDraw.Draw(im)
     LW=8
     # grid lines
-    a1=ease((t-0.0)/0.7); a2=ease((t-0.15)/0.7); a3=ease((t-0.5)/0.7); a4=ease((t-0.7)/0.7)
+    def sl(ts,first=False):
+        return ease((t-ts)/0.15) if first else ease((t-(ts-0.18))/0.18)
+    a1=sl(0.0,True); a2=sl(1.10); a3=sl(2.42); a4=sl(3.87)
     def pos(a,final): return int(-LW+(final+LW)*a)
     if a1>0: y=pos(a1,CY0-LW); d.rectangle([0,y,W,y+LW-1],fill='white')
     if a2>0: y=pos(a2,CY1); d.rectangle([0,y,W,y+LW-1],fill='white')
@@ -107,7 +109,7 @@ if len(sys.argv)>1 and sys.argv[1]=='prev':
         frame(int(tt*FPS)).save(f'build/prev_{tt}.png')
     sys.exit()
 src='src/ref.mp4'
-p=subprocess.Popen(['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','rgb24','-s',f'{W}x{H}','-r',str(FPS),'-i','-','-ss',str(S),'-i',src,'-map','0:v','-map','1:a','-t',str(D),'-c:v','libx264','-crf','18','-pix_fmt','yuv420p','-c:a','aac','-shortest','out_home.mp4'],stdin=subprocess.PIPE)
+p=subprocess.Popen(['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','rgb24','-s',f'{W}x{H}','-r',str(FPS),'-i','-','-i',src,'-map','0:v','-map','1:a','-t',str(D),'-c:v','libx264','-crf','18','-pix_fmt','yuv420p','-c:a','aac','-shortest','out_home.mp4'],stdin=subprocess.PIPE)
 for f in range(int(D*FPS)):
     p.stdin.write(frame(f).tobytes())
 p.stdin.close();p.wait()
