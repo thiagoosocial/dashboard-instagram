@@ -31,7 +31,7 @@ walk=fit(walk,150); fbr=fit(fbr,70)
 onsets=[6.34]
 t=6.34
 notes=[x-S for x in [6.34,6.49,6.65,6.82,6.98,7.14,7.30,7.45,7.62,7.78,7.94,8.09,8.25,8.42,8.58,8.74,8.89,9.06,9.22,9.38,9.54,9.69,9.86,10.02,10.18,10.33,10.50,10.66,10.82,10.98,11.13,11.30,11.46,11.62,11.77,11.94,12.10,12.26]]
-letters=[('H',1.06-S),('O',1.24-S),('M',2.37-S),('E',2.72-S)]
+letters=[('H',1.06-S),('O',2.37-S),('M',2.72-S),('E',3.83-S)]
 # shot list: (photo, cx, zoom, cy)
 seq=[]
 random.seed(4)
@@ -44,7 +44,7 @@ hands=None
 hands=ImageOps.fit(Image.open('hands_src.webp').convert('RGB'),(W,H),Image.LANCZOS)
 font=ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf',58)
 def ease(x): x=min(max(x,0),1); return 1-(1-x)**3
-CX0,CX1,CY0,CY1=150,570,570,750   # center cell
+CX0,CX1,CY0,CY1=217,506,609,712   # center cell
 def center_cell():
     return hands.crop((CX0,CY0,CX1,CY1))
 cell=center_cell()
@@ -64,18 +64,15 @@ def frame(f):
     d=ImageDraw.Draw(im)
     LW=8
     # grid lines
-    a1=ease((t-0.0)/0.35); a2=ease((t-0.1)/0.4); a3=ease((t-0.25)/0.4); a4=ease((t-0.35)/0.4)
-    y1=int(-LW+(CY0-LW/2+LW)*a1); y2=int(-LW+(CY1-LW/2+LW)*a2)
-    d.rectangle([0,y1,W,y1+LW],fill='white') if a1>0 else None
-    d.rectangle([0,y2,W,y2+LW],fill='white') if a2>0 else None
-    x1=int(-LW+(CX0-LW/2+LW)*a3); x2=int(-LW+(CX1-LW/2+LW)*a4)
-    if a3>0: d.rectangle([x1,0,x1+LW,H],fill='white')
-    if a4>0: d.rectangle([x2,0,x2+LW,H],fill='white')
+    a1=ease((t-0.0)/0.7); a2=ease((t-0.15)/0.7); a3=ease((t-0.5)/0.7); a4=ease((t-0.7)/0.7)
+    def pos(a,final): return int(-LW+(final+LW)*a)
+    if a1>0: y=pos(a1,CY0-LW); d.rectangle([0,y,W,y+LW-1],fill='white')
+    if a2>0: y=pos(a2,CY1); d.rectangle([0,y,W,y+LW-1],fill='white')
+    if a3>0: x=pos(a3,CX0-LW); d.rectangle([x,0,x+LW-1,H],fill='white')
+    if a4>0: x=pos(a4,CX1); d.rectangle([x,0,x+LW-1,H],fill='white')
     # center cell (brick + hands) appears with 'H'
     if True:
-        k=ease((t-(letters[0][1]-0.1))/0.35)
-        c=cell if k>=1 else cell.resize((cell.width,max(1,int(cell.height*k))))
-        im.paste(c,(CX0+LW,CY0+LW+(cell.height-c.height)//2)) if False else im.paste(cell.crop((LW,LW,cell.width-LW,cell.height-LW)),(CX0+LW,CY0+LW))
+        im.paste(cell,(CX0,CY0))
         # shadow behind text
     # HOME letters
     shown=[(c,tt) for c,tt in letters if t>=tt]
@@ -86,7 +83,7 @@ def frame(f):
         ov=Image.new('RGBA',(W,H),(0,0,0,0)); od=ImageDraw.Draw(ov)
         for (c,tt),wd in zip(letters,widths):
             if t>=tt:
-                p=min((t-tt)/0.08,1); s=1+0.35*(1-p)
+                p=min((t-tt)/0.12,1); s=1+0.35*(1-p)
                 lay=Image.new('RGBA',(120,140),(0,0,0,0)); ld=ImageDraw.Draw(lay)
                 ld.text((60,70),c,font=font,fill=(0,0,0,230),anchor='mm')
                 lay=lay.filter(ImageFilter.GaussianBlur(6))
@@ -106,7 +103,7 @@ def frame(f):
     return im.convert('RGB')
 import sys
 if len(sys.argv)>1 and sys.argv[1]=='prev':
-    for tt in [0.1,0.2,1.0,1.6,3.0,5.5,8.0]:
+    for tt in [0.3,0.9,1.5,3.3,5.5,8.0]:
         frame(int(tt*FPS)).save(f'build/prev_{tt}.png')
     sys.exit()
 src='src/ref.mp4'
