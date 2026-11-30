@@ -9,9 +9,9 @@ def recolor(bgr):
     h,s,v=hsv[...,0],hsv[...,1]/255,hsv[...,2]/255
     w=np.clip((s-0.30)/0.25,0,1)                                  # peso: so papel vermelho saturado
     hd=((h+90)%180)-90                                            # desvio do vermelho (-90..90)
-    nh=11+hd*0.35                                                 # ~22 graus (caramelo)
-    ns=s*0.50
-    nv=np.clip(v*0.88,0,1)
+    nh=14+hd*0.35                                                 # ~22 graus (caramelo)
+    ns=s*0.95
+    nv=np.clip(v*1.12,0,1)
     H=h*(1-w)+nh*w; S=s*(1-w)+ns*w; V=v*(1-w)+nv*w
     res=np.stack([H%180,S*255,V*255],-1).astype(np.uint8)
     return cv2.cvtColor(res,cv2.COLOR_HSV2BGR)
