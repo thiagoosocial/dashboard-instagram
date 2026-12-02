@@ -1,8 +1,12 @@
 """Gera os fundos (arcos desfocados, ondas fluidas, brilhos + grão) da retrospectiva, por tema de cor."""
 import numpy as np, sys, os
 from PIL import Image, ImageFilter
-W,H=1080,1920
+import os
+W,H=1080,int(os.environ.get('HH','1920'))
+K=H/1920.0
+YV=None
 yy,xx=np.mgrid[0:H,0:W].astype(np.float32)
+yv=yy/K  # coordenada virtual (1920)
 def hx(h): return np.array([int(h[i:i+2],16) for i in (1,3,5)],np.float32)
 
 THEMES={
@@ -63,12 +67,12 @@ def make(T,kind,seed=1):
     if kind in('arcs_tb','arcs_big'):
         big=kind=='arcs_big'
         layers=[]
-        rgb,a=arcs_layer(T,540,120,1,60,120 if not big else 150,640 if not big else 760,0.80,4 if not big else 6,0.5)
+        rgb,a=arcs_layer(T,540,120*K,1,60*K,(120 if not big else 150)*K,(640 if not big else 760)*K,0.80,4 if not big else 6,0.5)
         layers.append((rgb,a))
-        rgb,a=arcs_layer(T,540,1800,-1,70,140 if not big else 170,880 if not big else 960,0.85,5 if not big else 7,0.5)
+        rgb,a=arcs_layer(T,540,H-120*K,-1,70*K,(140 if not big else 170)*K,(880 if not big else 960)*K,0.85,5 if not big else 7,0.5)
         layers.append((rgb,a))
         for rgb,a in layers:
-            pr=blur(rgb*a[...,None],26); pa=blur1(a,26)
+            pr=blur(rgb*a[...,None],26*K**.5); pa=blur1(a,26*K**.5)
             sharp=blur(rgb*a[...,None],12); sa=blur1(a,12)
             for p_,a_ in((pr,pa),(sharp,sa*0.55)):
                 bg=bg*(1-a_[...,None])+p_*1.0
@@ -88,19 +92,19 @@ def make(T,kind,seed=1):
         bg=bg*(1-ma[...,None])+lay
     elif kind=='glow':
         cx,cy=540,1150
-        r=np.sqrt(((xx-cx)/760)**2+((yy-cy)/980)**2)
+        r=np.sqrt(((xx-cx)/760)**2+((yv-cy)/980)**2)
         g=np.clip(1-r,0,1)**1.8
         bg=bg*(1-g[...,None]*0.9)+hx(T['glow'])*g[...,None]*0.95
         top=sstep(0.55,0.0,yy/H)
         bg=bg*(1-top[...,None]*0.4)+hx(T['bg'])*top[...,None]*0.4
         # luz inferior direita
-        r2=np.sqrt(((xx-1000)/520)**2+((yy-1700)/620)**2); g2=np.clip(1-r2,0,1)**2
+        r2=np.sqrt(((xx-1000)/520)**2+((yv-1700)/620)**2); g2=np.clip(1-r2,0,1)**2
         bg=bg+hx(T['glow2'])*g2[...,None]*0.55
     elif kind=='glow_obj':
-        r=np.sqrt(((xx-560)/430)**2+((yy-1000)/520)**2)
+        r=np.sqrt(((xx-560)/430)**2+((yv-(1000 if K==1 else 720))/520)**2)
         g=np.clip(1-r,0,1)**1.4
         bg=bg*(1-g[...,None])+(hx(T['glow'])*0.9+hx(T['glow2'])*0.25)*g[...,None]
-        r3=np.sqrt(((xx-540)/760)**2+((yy-1000)/900)**2); g3=np.clip(1-r3,0,1)**2.2
+        r3=np.sqrt(((xx-540)/760)**2+((yv-(1000 if K==1 else 720))/900)**2); g3=np.clip(1-r3,0,1)**2.2
         bg=bg+hx(T['glow'])*g3[...,None]*0.25
         bt=sstep(0.78,1.0,yy/H)
         bg=bg+hx(T['glow'])*bt[...,None]*0.35
