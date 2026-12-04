@@ -49,6 +49,49 @@ def center_cell():
     return hands.crop((CX0,CY0,CX1,CY1))
 cell=center_cell()
 bgbase=crop(1,0.3,1.0)
+
+FD='/usr/share/fonts/opentype/inter/'
+f_big=ImageFont.truetype(FD+'Inter-ExtraBold.otf',118)
+f_sub=ImageFont.truetype(FD+'Inter-SemiBold.otf',44)
+f_tag=ImageFont.truetype(FD+'Inter-Bold.otf',40)
+PINK=(232,60,255)
+def shadowed(draw_fn,size=(W,H),blur=6,op=140):
+    lay=Image.new('RGBA',size,(0,0,0,0)); draw_fn(ImageDraw.Draw(lay),(0,0,0,op))
+    return lay.filter(ImageFilter.GaussianBlur(blur))
+# timeline of the lettering (inside the quiet gap of the music, before the piano run)
+LT_CASA=[('C',4.10),('A',4.30),('S',4.50),('A',4.70)]
+LT_SUB=5.05; LT_TAG=5.55
+def lettering(im,t):
+    if t<LT_CASA[0][1]: return im
+    ov=Image.new('RGBA',(W,H),(0,0,0,0)); sh=Image.new('RGBA',(W,H),(0,0,0,0))
+    # CASA (letter by letter, pop)
+    ws=[ImageDraw.Draw(ov).textlength(c,font=f_big) for c,_ in LT_CASA]
+    sp=6; tot=sum(ws)+sp*3; x=(W-tot)/2; y=300
+    for (c,tt),wd in zip(LT_CASA,ws):
+        if t>=tt:
+            p=min((t-tt)/0.12,1); a=int(255*min(1,p*2)); s=1+0.3*(1-p)
+            lay=Image.new('RGBA',(220,220),(0,0,0,0)); ImageDraw.Draw(lay).text((110,110),c,font=f_big,fill=(255,255,255,a),anchor='mm')
+            lay=lay.resize((int(220*s),int(220*s)),Image.LANCZOS)
+            ov.alpha_composite(lay,(int(x+wd/2-lay.width/2),int(y-lay.height/2)))
+        x+=wd+sp
+    # subtitle: two lines fade/slide up
+    if t>=LT_SUB:
+        p=ease((t-LT_SUB)/0.3); a=int(255*p); dy=int(14*(1-p))
+        d=ImageDraw.Draw(ov)
+        for i,line in enumerate(['Sua casa no','Funcionários']):
+            d.text((W/2,386+i*54+dy),line,font=f_sub,fill=(255,255,255,a),anchor='mm')
+    # pink tag: wipe left->right
+    if t>=LT_TAG:
+        p=ease((t-LT_TAG)/0.35); txt='está ganhando forma.'
+        d=ImageDraw.Draw(ov); tw=int(d.textlength(txt,font=f_tag)); bw=tw+56; bh=66
+        bx=int((W-bw)/2); by=476
+        box=Image.new('RGBA',(bw,bh),PINK+(255,)); ImageDraw.Draw(box).text((bw/2,bh/2+1),txt,font=f_tag,fill=(25,20,50,255),anchor='mm')
+        vis=max(1,int(bw*p)); ov.alpha_composite(box.crop((0,0,vis,bh)),(bx,by))
+    # soft shadow from the alpha of everything except the pink box
+    a=ov.split()[3].filter(ImageFilter.GaussianBlur(7)).point(lambda v:int(v*0.55))
+    shadow=Image.merge('RGBA',(Image.new('L',(W,H),0),)*3+(a,))
+    out=im.convert('RGBA'); out.alpha_composite(shadow); out.alpha_composite(ov)
+    return out.convert('RGB')
 def frame(f):
     t=f/FPS
     # background
@@ -94,6 +137,7 @@ def frame(f):
                 ov.alpha_composite(lay,(int(x+wd/2-lay.width/2),int(yc-lay.height/2)))
             x+=wd+sp
         im=Image.alpha_composite(im.convert('RGBA'),ov).convert('RGB')
+    im=lettering(im,t)
     # logos top
     im=im.convert('RGBA')
     sh=Image.new('RGBA',(W,H),(0,0,0,0))
@@ -105,7 +149,7 @@ def frame(f):
     return im.convert('RGB')
 import sys
 if len(sys.argv)>1 and sys.argv[1]=='prev':
-    for tt in [0.3,0.9,1.5,3.3,5.5,8.0]:
+    for tt in [3.0,4.5,5.2,5.9,8.0]:
         frame(int(tt*FPS)).save(f'build/prev_{tt}.png')
     sys.exit()
 src='src/ref.mp4'
