@@ -24,7 +24,7 @@ for k,c in T.items():
 <div class="hd" style="right:101px">Odontologia<b>&amp;</b>Saúde</div>
 <div class="t1">Talvez você</div><div class="t2">possa estar</div>
 <div class="t3">Estragando</div><div class="t4">as suas</div><div class="t5">facetas!</div>
-<div class="btn">ENTENDA O MOTIVO <span class="ic"><svg width="16" height="16" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="{c['arrow']}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+<div class="btn">ENTENDA O MOTIVO <span class="ic"><svg width="16" height="16" viewBox="0 0 24 24"><path d="M12 4v15M6 13l6 6 6-6" fill="none" stroke="{c['arrow']}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
 <div class="ft"><svg width="84" height="30" viewBox="0 0 84 30"><path d="M2 12C26 24 56 22 82 4C60 14 30 16 2 12Z" fill="#fff"/></svg><div>{h}</div></div>
 </div></body></html>'''
     open(f'facetas_{k}.html','w').write(html)
