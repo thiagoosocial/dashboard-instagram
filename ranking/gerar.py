@@ -93,18 +93,25 @@ for k,key in enumerate(keys):
     bs+=B(key,960-(k%2)*30,700+k*92,90-3,.74)
 cover=f'''<section class="s" id="s1">{bg(0,0)}{head()}
 <div class="ctitle"><div class="l1">meu <span class="rk">ranking</span></div><div class="l2">de escovas de dentes</div><div class="l3">(atualmente)</div></div>
-<svg class="art" width="1080" height="1350" viewBox="0 0 1080 1350">{bs}</svg></section>'''
+<img class="pb" src="img/capa.png" style="left:150px;top:565px;width:760px;filter:drop-shadow(0 28px 34px rgba(90,25,0,.45))"></section>'''
 slides.append(cover)
+PH={
+ 'oralgos':'<img class="pb" src="img/b1.png" style="left:{}px;top:{}px;width:226px;transform:rotate(-30deg) scale(1.0)">'.format(650-113,560),
+ 'dental':'<img class="pb" src="img/b2.png" style="left:{}px;top:{}px;width:227px;transform:rotate(-30deg) scale(1.0)">'.format(650-113,560),
+ 'gum':'<img class="pb" src="img/b3.png" style="left:{}px;top:{}px;width:197px;transform:rotate(-30deg) scale(1.12)">'.format(650-98,560),
+ 'edel':'<img class="pb" src="img/b4.png" style="left:470px;top:585px;width:887px;transform:scale(.98);transform-origin:0 0">',
+ 'oralb':'<img class="pb" src="img/b5.png" style="left:{}px;top:{}px;width:246px;transform:rotate(-30deg) scale(.95)">'.format(650-123,560),
+ 'power':'<img class="pb" src="img/b6.png" style="left:470px;top:600px;width:891px;transform:scale(.98);transform-origin:0 0">',
+}
 pos={'oralgos':(610,520,32),'dental':(600,540,32),'gum':(610,520,32),'edel':(600,540,30),'oralb':(620,520,32),'power':(640,500,32)}
 for n,(num,title,blocks,key) in enumerate(SL,start=1):
     x,y,rot=pos[key]
     br=B(key,x+420,y-10,-rot-180+180-0,0.0001) if False else ''
     # brush: head at top-left, handle toward bottom-right  => rotate negative? head up, handle down; rotate -32 means head tilts left
-    br=B(key,500,640,-30,1.0)
     bl=''.join(f'<p>{b}</p>' for b in blocks)
     slides.append(f'''<section class="s" id="s{n+1}">{bg(1,n)}{head()}
 <div class="num">{num}.</div><div class="tt">{title}</div><div class="tx">{bl}</div>
-<svg class="art" width="1080" height="1350" viewBox="0 0 1080 1350">{br}</svg></section>''')
+{PH[key]}</section>''')
 # CTA
 fl=''
 cfg=[('gray',-70,0),('green',-62,0),('blue',-52,0),('yellow',-44,0),('lilac',-36,0),('oralgos',-28,0)]
@@ -114,12 +121,14 @@ for k,key in enumerate(keys):
 for k,key in enumerate(keys):
     fl+=B(key,700+k*92-200,860+k*110,-122,.88)
 cta=f'''<section class="s" id="s8">{bg(2,8)}{head()}
-<div class="cta"><div class="c1"><span class="q">“</span>COMENTA<span class="q">”</span></div><div class="c2">escova</div><div class="c3">E RECEBA OS LINKS</div></div>
-<svg class="art" width="1080" height="1350" viewBox="0 0 1080 1350">{fl}</svg></section>'''
+<img class="ph" src="img/cta.jpg">
+<div class="cta"><div class="c1"><span class="q">“</span>COMENTA<span class="q">”</span></div><div class="c2">escova</div><div class="c3">E RECEBA OS LINKS</div></div></section>'''
 slides.append(cta)
 css='''
 *{margin:0;padding:0;box-sizing:border-box}body{background:#222;width:1080px}
 .s{position:relative;width:1080px;height:1350px;overflow:hidden;font-family:'Jost',sans-serif;color:#fff;margin-bottom:20px}
+.pb{position:absolute;transform-origin:50% 0;filter:drop-shadow(0 30px 34px rgba(90,25,0,.5));z-index:3}
+.ph{position:absolute;left:0;bottom:0;width:1080px;-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 38%);mask-image:linear-gradient(to bottom,transparent 0,#000 38%);z-index:1}
 .bg,.art{position:absolute;left:0;top:0}
 .s::after{content:"";position:absolute;inset:0;background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .5 0'/></filter><rect width='300' height='300' filter='url(%23n)'/></svg>");opacity:.28;mix-blend-mode:overlay;pointer-events:none}
 .hd{position:absolute;top:166px;font:600 17px 'Poppins',sans-serif;letter-spacing:.14em;z-index:5}
