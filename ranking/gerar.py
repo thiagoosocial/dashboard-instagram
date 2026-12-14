@@ -92,7 +92,7 @@ bs=''
 for k,key in enumerate(keys):
     bs+=B(key,960-(k%2)*30,700+k*92,90-3,.74)
 cover=f'''<section class="s" id="s1">{bg(0,0)}{head()}
-<div class="ctitle"><div class="l1">meu <span class="rk">ranking</span></div><div class="l2">de escovas de dentes</div><div class="l3">(atualmente)</div></div>
+<div class="ctitle"><div class="l1">Nosso <span class="rk">ranking</span></div><div class="l2">de escovas de dente</div></div>
 <img class="pb" src="img/capa.png" style="left:150px;top:565px;width:760px;filter:drop-shadow(0 28px 34px rgba(90,25,0,.45))"></section>'''
 slides.append(cover)
 PH={
