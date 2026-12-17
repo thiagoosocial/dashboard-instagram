@@ -11,6 +11,9 @@ A partir de R$ 356.900,00.
 
 Quer conhecer as plantas? Clique no link da bio e fale com nosso time.
 
+
+**Hashtags sugeridas:** #ResidencialBelvedere #LaccaIncorporadora #SaoJoaoDelRei #ApartamentoNovo #LancamentoImobiliario #NovoEndereco #Av8deDezembro
+
 ## 04/12 – O que as crianças veem e o que os pais veem (6 slides)
 Férias escolares chegando e a pergunta de sempre aparece: o que fazer com as crianças?
 
@@ -21,6 +24,9 @@ São mais de 15 itens de lazer e comodidade pensados para todas as fases da fam�
 A partir de R$ 356.900,00.
 
 Clique no link da bio e fale com nosso time.
+
+
+**Hashtags sugeridas:** #ResidencialBelvedere #LaccaIncorporadora #SaoJoaoDelRei #ApartamentoNovo #VidaEmFamilia #LazerCompleto #FeriasEscolares
 
 ## 13/12 – Confraternizações (5 slides)
 Amigo secreto da família, churrasco dos amigos, brinde de fim de ano… dezembro não para.
@@ -34,6 +40,9 @@ A partir de R$ 356.900,00 com 10% de entrada + 48x de R$6.691,88 sem juros.
 
 Clique no link da bio e fale com nosso time.
 
+
+**Hashtags sugeridas:** #ResidencialBelvedere #LaccaIncorporadora #SaoJoaoDelRei #ApartamentoNovo #FimDeAno #Confraternizacao #EspacoGourmet #Skybar
+
 ## 15/12 – Veja o potencial (4 slides)
 Comprar na planta é olhar para a estrutura e enxergar o que ela vai virar.
 
@@ -44,6 +53,9 @@ No Residencial Belvedere, o seu apartamento já tem forma: 2 quartos com suíte 
 A partir de R$ 356.900,00.
 
 Clique no link da bio e fale com nosso time.
+
+
+**Hashtags sugeridas:** #ResidencialBelvedere #LaccaIncorporadora #SaoJoaoDelRei #ApartamentoNovo #CompraNaPlanta #ApartamentoNaPlanta #LancamentoImobiliario
 
 ## 18/12 – Belvedere significa bela vista (5 slides)
 Belvedere significa “bela vista”. E no Residencial Belvedere, o nome é literal.
@@ -56,6 +68,9 @@ A partir de R$ 356.900,00.
 
 Clique no link da bio e fale com nosso time.
 
+
+**Hashtags sugeridas:** #ResidencialBelvedere #LaccaIncorporadora #SaoJoaoDelRei #ApartamentoNovo #BelaVista #SerraDoLenheiro #VistaParaAsSerras
+
 ## 27/12 – Metas para 2027 (4 slides)
 Todo fim de ano a lista se repete. E se 2027 fosse o ano de riscar tudo de uma vez?
 
@@ -67,3 +82,6 @@ A partir de R$ 356.900
  4 parcelas anuais de R$ 20.000 ** Parcelas reajustadas semestralmente pelo INCC acumulado no período.
 
 Feliz Ano Novo! Clique no link da bio e comece 2027 com o pé direito.
+
+
+**Hashtags sugeridas:** #ResidencialBelvedere #LaccaIncorporadora #SaoJoaoDelRei #ApartamentoNovo #AnoNovo #Metas2027 #SairDoAluguel #CasaPropria
