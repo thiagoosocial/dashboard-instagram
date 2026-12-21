@@ -29,12 +29,20 @@ cards=[('Cárie','Perda de esmalte causada por bactérias e açúcar, podendo at
  ('Gengivite','Inflamação da gengiva por placa acumulada. Sangra ao escovar, mas é reversível.',gengiv),
  ('Periodontite','Infecção que atinge o osso de suporte e pode deixar o dente mole.',perio),
  ('Bruxismo','Ranger ou apertar os dentes desgasta o esmalte e causa dor e trincas.',brux)]
-c=''.join(f'<div class="c">{svg}<h3>{t}</h3><p>{d}</p></div>' for t,d,svg in cards)
+import os,base64
+def media(t,svg):
+    f='fotos/%s.jpg'%t.lower()
+    if os.path.exists(f):
+        b=base64.b64encode(open(f,'rb').read()).decode()
+        return f'<div class="ph" style="background-image:url(data:image/jpeg;base64,{b})"></div>'
+    return svg
+c=''.join(f'<div class="c">{media(t,svg)}<h3>{t}</h3><p>{d}</p></div>' for t,d,svg in cards)
 html=f'''<!doctype html><html><head><meta charset="utf-8"><link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&family=Inter:wght@400;500&display=swap" rel="stylesheet"><style>
 *{{margin:0;padding:0;box-sizing:border-box}}body{{width:1080px;height:1350px;background:#fff;font-family:Inter,sans-serif;position:relative;overflow:hidden}}
 .brand{{position:absolute;top:62px;left:0;right:0;text-align:center;font:700 40px Poppins;color:#1d1410;letter-spacing:-.01em}}.brand b{{color:#ff7a1a}}
 h1{{position:absolute;top:118px;left:0;right:0;text-align:center;font:800 104px/.96 Poppins;letter-spacing:-.04em;background:linear-gradient(90deg,#ff5a00,#ff9a2e 60%,#ffc15a);-webkit-background-clip:text;color:transparent}}
 .g{{position:absolute;left:80px;top:332px;width:920px;display:grid;grid-template-columns:440px 440px;column-gap:40px;row-gap:26px}}
+.ph{{width:440px;height:270px;border-radius:22px;border:2px solid #f0d9c4;background-size:cover;background-position:center}}
 .c svg{{display:block;border-radius:22px;border:2px solid #f0d9c4}}
 .c h3{{margin-top:18px;text-align:center;font:700 34px Poppins;color:#e8590c;letter-spacing:-.01em}}
 .c p{{margin-top:8px;text-align:center;font:400 23px/1.3 Inter;color:#2a1f18;padding:0 8px}}
