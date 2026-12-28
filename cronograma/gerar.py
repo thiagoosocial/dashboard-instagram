@@ -38,7 +38,7 @@ s2=cal(2,'Consulta odontológica','Avaliação + planejamento personalizado','An
  'É nessa consulta que organizamos as prioridades<br>e criamos um <u>planejamento pensado para você.</u>',870-60,1300)
 s3=cal(3,'Início do tratamento','Limpeza + restaurações + tratamentos necessários','Se houver <b>tártaro, cáries, necessidade de restaurações, dor</b> ou algum incômodo, esses cuidados entram no planejamento.',
  'A ordem de cada procedimento é definida de<br>acordo com as <u>necessidades do seu sorriso.</u>',870-40,1272)
-s4=cal(4,'A transformação final','Clareamento dentário - com condições especiais','Neste mês, todos os procedimentos estão com <b>condições exclusivas.</b>',
+s4=cal(4,'A transformação final','Clareamento dentário + sorriso mais branco','Com a saúde do sorriso em dia, o clareamento entra para deixá-lo <b>ainda mais branco e iluminado.</b>',
  'Esse é o momento de chegar nas festas<br>de fim de ano com <u>o sorriso branquinho.</u>',870-40,1330,True)
 html=f'''<!doctype html><html><head><meta charset="utf-8"><link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600;700;800&family=Cormorant+Garamond:ital,wght@1,600&family=Nothing+You+Could+Do&display=swap" rel="stylesheet"><style>{css.replace("top:{};","")}</style></head><body>{cover}{s2}{s3}{s4}{final}</body></html>'''
 open('cronograma.html','w').write(html)
